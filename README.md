@@ -18,45 +18,53 @@ This MCP server exposes Pulse workflow operations as tools, allowing you to:
 
 ## Installation
 
-### For Local Development
+### Quick Start (Recommended)
+
+No installation required - use `uvx` to run directly:
 
 ```bash
-# Navigate to the MCP server directory
-cd mcp-servers/pulse-workflow
-
-# Install in editable mode
-pip install -e .
-
-# Or with uv
-uv pip install -e .
+# Install Claude Code skills (one-time setup)
+uvx pulse-workflow-mcp install-skills
 ```
 
-### From PyPI (when published)
+### From PyPI
 
 ```bash
 pip install pulse-workflow-mcp
 
-# Install Claude Code skills (optional but recommended)
-pulse-workflow-mcp install-skills
+# Or with uv
+uv pip install pulse-workflow-mcp
+```
+
+### For Development
+
+```bash
+git clone https://github.com/Pulse-Intelligence/pulse-workflow-mcp.git
+cd pulse-workflow-mcp
+uv pip install -e ".[dev]"
 ```
 
 ## Skills
 
 This package includes Claude Code skills for guided workflow development:
 
-| Skill | Description |
-|-------|-------------|
-| `/pulse` | Overview and available commands |
-| `/pulse-create` | Create a new workflow from description |
-| `/pulse-edit` | Edit an existing workflow |
-| `/pulse-publish` | Validate and publish workflow |
+| Skill            | Description                            |
+|------------------|----------------------------------------|
+| `/pulse`         | Overview and available commands        |
+| `/pulse-create`  | Create a new workflow from description |
+| `/pulse-edit`    | Edit an existing workflow              |
+| `/pulse-publish` | Validate and publish workflow          |
 
 Install skills to `~/.claude/skills/`:
 
 ```bash
-pulse-workflow-mcp install-skills          # Install skills
-pulse-workflow-mcp install-skills --force  # Overwrite existing
-pulse-workflow-mcp uninstall-skills        # Remove skills
+# Using uvx (no installation required)
+uvx pulse-workflow-mcp install-skills
+uvx pulse-workflow-mcp install-skills --force  # Overwrite existing
+uvx pulse-workflow-mcp uninstall-skills        # Remove skills
+
+# Or if installed via pip
+pulse-workflow-mcp install-skills
 ```
 
 ## Configuration
@@ -94,18 +102,17 @@ https://your-pulse.com/app/abc123def456/workflow
 
 ## Usage with Claude Code
 
-### Minimal Configuration (Recommended)
+### Recommended Configuration (uvx)
 
-Add to `~/.claude.json` - no app ID needed:
+Add to `~/.claude.json` - no installation required:
 
 ```json
 {
   "mcpServers": {
     "pulse-workflow": {
-      "command": "python",
+      "command": "uvx",
       "args": [
-        "-m",
-        "pulse_workflow_mcp"
+        "pulse-workflow-mcp"
       ],
       "env": {
         "PULSE_API_URL": "http://localhost:5001",
@@ -116,30 +123,35 @@ Add to `~/.claude.json` - no app ID needed:
 }
 ```
 
-Then in Claude Code:
+### Alternative: Direct Command
 
-```
-> List my workflow apps
-
-Claude will use: list_apps with mode="workflow"
-
-> Select app abc123def456
-
-Claude will use: select_app
-```
-
-### With Default App
-
-If you always work with one app:
+If installed via pip:
 
 ```json
 {
   "mcpServers": {
     "pulse-workflow": {
-      "command": "python",
+      "command": "pulse-workflow-mcp",
+      "env": {
+        "PULSE_API_URL": "http://localhost:5001",
+        "PULSE_API_KEY": "your-api-key"
+      }
+    }
+  }
+}
+```
+
+### With Default App ID
+
+If you always work with one app, add `PULSE_APP_ID`:
+
+```json
+{
+  "mcpServers": {
+    "pulse-workflow": {
+      "command": "uvx",
       "args": [
-        "-m",
-        "pulse_workflow_mcp"
+        "pulse-workflow-mcp"
       ],
       "env": {
         "PULSE_API_URL": "http://localhost:5001",
@@ -151,25 +163,18 @@ If you always work with one app:
 }
 ```
 
-### Project-Specific Configuration
+### Usage
 
-Add to `.claude/settings.local.json` in your project:
+Once configured, in Claude Code:
 
-```json
-{
-  "mcpServers": {
-    "pulse-workflow": {
-      "command": "python",
-      "args": [
-        "-m",
-        "pulse_workflow_mcp"
-      ],
-      "env": {
-        "PULSE_APP_ID": "project-specific-app-id"
-      }
-    }
-  }
-}
+```
+> List my workflow apps
+
+Claude will use: list_apps with mode="workflow"
+
+> Select app abc123def456
+
+Claude will use: select_app
 ```
 
 ## Available Tools
@@ -338,29 +343,22 @@ Available MCP prompts:
 
 ## Development
 
-### Setup
-
 ```bash
-cd mcp-servers/pulse-workflow
-pip install -e ".[dev]"
-```
+# Clone and install
+git clone https://github.com/Pulse-Intelligence/pulse-workflow-mcp.git
+cd pulse-workflow-mcp
+uv pip install -e ".[dev]"
 
-### Running Tests
-
-```bash
+# Run tests
 pytest tests/
-```
 
-### Running Locally
+# Run linter
+ruff check .
 
-```bash
-# Set environment variables
+# Run server locally
 export PULSE_API_URL="http://localhost:5001"
 export PULSE_API_KEY="your-api-key"
-# PULSE_APP_ID is optional - can select at runtime
-
-# Run the server
-python -m pulse_workflow_mcp
+pulse-workflow-mcp
 ```
 
 ## Architecture
