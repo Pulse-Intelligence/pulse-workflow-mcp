@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2025-01-26
+
+### Added
+
+- Initial release
+- MCP server with 40+ tools for Pulse workflow management
+- App management: `list_apps`, `select_app`, `create_app`
+- Node operations: `add_node`, `edit_node`, `delete_node`, `batch_add_nodes`
+- Edge operations: `connect_nodes`, `disconnect_nodes`, `list_edges`
+- Discovery tools: `list_node_types`, `get_node_schema`, `list_models`, `list_datasets`
+- Workflow operations: `view_workflow`, `validate_workflow`, `publish_workflow`
+- Sticky notes support: `add_note`, `edit_note`, `delete_note`
+- MCP resources: `pulse://workflow/current`, `pulse://workflow/node-types`, `pulse://workflow/summary`
+- MCP prompts: `workflow_context`, `discovery_workflow`, `add_rag_pipeline`, `add_llm_chain`
+- HTTP client with connection pooling and retry logic
+- Comprehensive test suite
+
+[Unreleased]: https://github.com/Pulse-Intelligence/pulse-workflow-mcp/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Pulse-Intelligence/pulse-workflow-mcp/releases/tag/v0.1.0
