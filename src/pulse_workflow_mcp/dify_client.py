@@ -80,6 +80,7 @@ NODE_DEFAULT_CONFIGS: dict[str, dict] = {
     "code": {"code_language": "python3", "code": "", "variables": [], "outputs": {}},
     "template-transform": {"template": ""},
     "question-classifier": {"query_variable_selector": [], "topics": [], "classes": []},
+    "tool": {"tool_parameters": {}, "tool_configurations": {}, "tool_node_version": "2"},
 }
 
 
