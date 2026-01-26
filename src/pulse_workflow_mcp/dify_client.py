@@ -37,7 +37,7 @@ class NodeType(StrEnum):
     TRIGGER_WEBHOOK = "trigger-webhook"
     TRIGGER_SCHEDULE = "trigger-schedule"
     TRIGGER_PLUGIN = "trigger-plugin"
-    HUMAN_INPUT = "human-input"
+    # Note: human-input exists in backend but NOT supported in frontend (no React component)
 
 
 class NoteTheme(StrEnum):

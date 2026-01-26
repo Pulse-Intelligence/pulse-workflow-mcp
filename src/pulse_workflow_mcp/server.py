@@ -72,7 +72,7 @@ Use list_tools(provider_id, type) to get tool schemas for the parameters/setting
     "if-else": "Config: {conditions: [{comparison_operator, variable_selector, value}], logical_operator}.",
     "variable-aggregator": "Config: {variables: [[node_id, var_name], ...], output_type}. Aggregates multiple variables.",
     "datasource": "Requires plugin_id, provider_name, action, action_parameters. Use list_tool_providers(type='builtin') for datasource plugins.",
-    "human-input": "Pauses workflow for human input. Config: {input_config: {wait_timeout, ...}}.",
+    # Note: human-input exists in backend API but is NOT supported in frontend (no React component)
     "trigger-webhook": "Webhook trigger. Auto-configured, receives HTTP requests.",
     "trigger-schedule": "Cron trigger. Config: {schedule: cron_expression}.",
     "trigger-plugin": "Plugin trigger. Requires plugin_id, plugin_unique_identifier, trigger_name.",
