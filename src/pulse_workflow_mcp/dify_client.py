@@ -74,13 +74,117 @@ CUSTOM_NOTE_TYPE = "custom-note"
 
 # Default configs for node types with required fields
 # These ensure nodes are valid even when config is not provided
+# Matches frontend defaults from web/app/components/workflow/nodes/*/default.ts
 NODE_DEFAULT_CONFIGS: dict[str, dict] = {
-    "answer": {"answer": ""},
-    "http-request": {"method": "GET", "url": ""},
+    # Control flow nodes
+    "start": {"variables": []},
+    "end": {"outputs": []},
+    "answer": {"variables": [], "answer": ""},
+    "if-else": {
+        "_targetBranches": [{"id": "true", "name": "IF"}, {"id": "false", "name": "ELSE"}],
+        "cases": [{"case_id": "true", "logical_operator": "and", "conditions": []}],
+    },
+    "iteration": {
+        "start_node_id": "",
+        "iterator_selector": [],
+        "output_selector": [],
+        "_children": [],
+        "_isShowTips": False,
+        "is_parallel": False,
+        "parallel_nums": 10,
+        "error_handle_mode": "terminated",
+        "flatten_output": True,
+    },
+    "loop": {
+        "start_node_id": "",
+        "break_conditions": [],
+        "loop_count": 10,
+        "_children": [],
+        "logical_operator": "and",
+    },
+    # AI nodes
+    "llm": {
+        "model": {"provider": "", "name": "", "mode": "chat", "completion_params": {"temperature": 0.7}},
+        "prompt_template": [{"role": "system", "text": ""}],
+        "context": {"enabled": False, "variable_selector": []},
+        "vision": {"enabled": False},
+    },
+    "agent": {"agent_parameters": {}, "tool_node_version": "2"},
+    "knowledge-retrieval": {
+        "query_variable_selector": [],
+        "query_attachment_selector": [],
+        "dataset_ids": [],
+        "retrieval_mode": "multiple",
+        "multiple_retrieval_config": {
+            "top_k": 3,
+            "score_threshold": None,
+            "reranking_enable": False,
+        },
+    },
+    "question-classifier": {
+        "query_variable_selector": [],
+        "model": {"provider": "", "name": "", "mode": "chat", "completion_params": {"temperature": 0.7}},
+        "classes": [{"id": "1", "name": ""}, {"id": "2", "name": ""}],
+        "_targetBranches": [{"id": "1", "name": ""}, {"id": "2", "name": ""}],
+        "vision": {"enabled": False},
+    },
+    "parameter-extractor": {
+        "query": [],
+        "model": {"provider": "", "name": "", "mode": "chat", "completion_params": {"temperature": 0.7}},
+        "parameters": [],
+        "reasoning_mode": "prompt",
+        "vision": {"enabled": False},
+    },
+    # Transform nodes
     "code": {"code_language": "python3", "code": "", "variables": [], "outputs": {}},
-    "template-transform": {"template": ""},
-    "question-classifier": {"query_variable_selector": [], "topics": [], "classes": []},
+    "template-transform": {"template": "", "variables": []},
+    "document-extractor": {"variable_selector": [], "is_array_file": False},
+    "list-operator": {
+        "variable": [],
+        "filter_by": {"enabled": False, "conditions": []},
+        "extract_by": {"enabled": False, "serial": "1"},
+        "order_by": {"enabled": False, "key": "", "value": "asc"},
+        "limit": {"enabled": False, "size": 10},
+    },
+    "assigner": {"version": "2", "items": []},
+    "variable-assigner": {"output_type": "any", "variables": []},
+    "variable-aggregator": {"output_type": "any", "variables": []},
+    # External service nodes
     "tool": {"tool_parameters": {}, "tool_configurations": {}, "tool_node_version": "2"},
+    "http-request": {
+        "variables": [],
+        "method": "GET",
+        "url": "",
+        "authorization": {"type": "no-auth", "config": None},
+        "headers": "",
+        "params": "",
+        "body": {"type": "none", "data": []},
+        "ssl_verify": True,
+        "timeout": {"max_connect_timeout": 0, "max_read_timeout": 0, "max_write_timeout": 0},
+        "retry_config": {"retry_enabled": True, "max_retries": 3, "retry_interval": 100},
+    },
+    "data-source": {"datasource_parameters": {}, "datasource_configurations": {}},
+    # Knowledge base
+    "knowledge-base": {
+        "index_chunk_variable_selector": [],
+        "keyword_number": 10,
+        "retrieval_model": {"top_k": 3, "score_threshold_enabled": False, "score_threshold": 0.5},
+    },
+    # Trigger nodes
+    "trigger-plugin": {"plugin_id": "", "event_name": "", "event_parameters": {}, "config": {}},
+    "trigger-webhook": {
+        "webhook_url": "",
+        "method": "POST",
+        "content_type": "application/json",
+        "headers": [],
+        "params": [],
+        "body": [],
+        "async_mode": True,
+        "status_code": 200,
+        "response_body": "",
+        "variables": [],
+    },
+    "trigger-schedule": {"mode": "cron", "cron_expression": "", "timezone": "UTC"},
 }
 
 
